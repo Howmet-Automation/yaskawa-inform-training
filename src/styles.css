@@ -45,3 +45,8 @@
 /* Keep a worksheet prompt and its response together when the response fits on a page.
    Browser pagination may still split an oversized response to preserve all content. */
 @media print{.print-sheet>div{break-inside:avoid;page-break-inside:avoid}.worksheet-print-value{orphans:2;widows:2}}
+
+/* Pilot handout: a separate, answer-free reading/printing route. */
+.first-study{max-width:780px}.first-study h1:focus{outline:2px solid #7dd3fc;outline-offset:5px}.first-study-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 24px}.first-study section{margin-top:28px}.first-study h2{font-size:1.35rem}.first-study h3{font-size:1.1rem}.first-study-address{overflow-wrap:anywhere}.first-study .revised-body{max-width:74ch}.first-study .revised-body ol{padding-left:24px}.first-study .revised-body li{margin-bottom:12px}
+@media(max-width:480px){.first-study-actions>*{width:100%;text-align:center}.first-study h2{font-size:1.2rem}}
+@media print{.first-study.print-sheet{padding:0;max-width:none;margin:0;background:#fff;color:#000;box-shadow:none;border:0}.first-study h1{font-size:20pt;outline:none!important;margin:0 0 12pt}.first-study h2{font-size:14pt;break-after:avoid}.first-study h3{font-size:12pt;break-after:avoid}.first-study section{margin-top:12pt;break-inside:auto}.first-study .revised-body{font-size:10.5pt;line-height:1.4;max-width:none;break-inside:auto}.first-study .revised-body li{break-inside:avoid;margin-bottom:6pt}.first-study-address{font-size:9pt}.first-study a{color:#000!important;text-decoration:underline}.first-study .revised-body p{margin:6pt 0;max-width:none}}
