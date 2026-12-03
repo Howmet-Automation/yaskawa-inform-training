@@ -100,7 +100,7 @@ Transfer limit: use the authoritative equipment mirror only in the restricted in
 ## D5 — Document evidence and explain your trace
 ID: worksheet | O8/O9/O10 | independent fictional record; instructor reviews afterward
 
-Use the D4 fictional case or a new classroom example. Do not enter company job names, production addresses, employee names or confidential observations on the public site. Actual equipment documentation belongs in the approved internal worksheet. Browser worksheet notes are temporary unless implementation explicitly provides approved storage; print or copy fictional work before leaving. No actual machine data needed.
+Use the D4 fictional case or a new classroom example. Do not enter company job names, production addresses, employee names or confidential observations on the public site. Actual equipment documentation belongs in the approved internal worksheet. Browser worksheet notes are temporary in this version; print or copy fictional work before leaving or reloading. No actual machine data needed.
 
 **Worksheet prompts**
 - Fictional scenario and assumed starting states:
@@ -115,10 +115,12 @@ Use the D4 fictional case or a new classroom example. Do not enter company job n
 **Worked miniature record:** D4 Case 1. Assume 70 ON, 72 OFF, output 71 initially OFF. Caller sets request, enters DEMO_STATUS; second job waits, output remains ON in trace. Completion unconfirmed. Device may be unfinished or status path missing; need approved history and mapping. No timeout shown, no physical state or safety permission established.
 **Independent:** complete the worksheet for Case 2 or a new instructor-provided fictional trace, then explain it without notes.
 Key criteria: correct current instruction and job, outputs and reported values; normal/abnormal paths distinguished; known facts separate from hypotheses; specific evidence sources; correct limits. Case 2 reaches caller END but does not establish fresh completion. The exercise author cannot certify practical competence.
-Instructor review: observe an unfamiliar example; require correction of critical misunderstandings about waits, request/feedback, normal completion and process versus safety before approval. Formal rubric and scoring belong to WP4.
+Instructor review: observe an unfamiliar example; require correction of critical misunderstandings about waits, request/feedback, normal completion and process versus safety before approval. The core assessment provides five practical rating criteria; actual instructor approval is recorded separately.
 
 ## Block D retrieval / stopping point
-Without notes: explain observation vs hypothesis; identify what a late DONE changes and does not change; trace a call with a false wait; name two evidence sources; explain why process-ready alone does not authorize motion. Check against D1–D5. Next: core assessment and practical review. Module 02 will develop conditions, branches and loops after Module 01 acceptance. Parallel/structured INFORM is a guided extension, not a prerequisite for core mastery.
+Without notes: explain observation vs hypothesis; identify what a late DONE changes and does not change; trace a call with a false wait; name two evidence sources; explain why process-ready alone does not authorize motion. Compare with the guide only after attempting all five prompts.
+Key: (1) observation is what the trace shows; hypothesis is a possible explanation needing evidence. (2) Late DONE changes the reported level but does not clear the latched classroom fault or authorize normal reporting. (3) In the ordinary synchronous example, the called job remains at its false WAIT; the caller's following instruction is not reached. (4) Approved device history and signal mapping/read-only diagnostics can distinguish hypotheses. (5) Process-ready does not establish safety-rated permission or ongoing clearance. Revisit D1–D5 if needed.
+Next: core assessment and practical review. Module 02 will develop conditions, branches and loops after Module 01 acceptance. Parallel/structured INFORM is a guided extension, not a prerequisite for core mastery.
 
 ## Draft gate
 Five IDs retained. Original troubleshooting, simulator, workshop, independent practice, field-notes and transfer intent mapped; four workshop methods preserved and extended. Draft aligns Model B and C assumptions, fictional worksheet privacy, full keys and critical misconceptions. Existing website simulator and worksheet not yet aligned; WP3 must implement and test. O1/O2/O3/O4/O5/O7/O8/O9/O10 supported. No actual learner result or technical approval. Next guided extension and glossary, then full WP2 desk check.
