@@ -69,8 +69,12 @@ test('compact mobile opening retains scope and shows first lesson heading',async
 })
 test('contextual reference opens and links to appropriate official source',async({page})=>{
  await openLesson(page,'C · Read INFORM','Step through WAIT and DOUT')
+ // Wait for the navigation's scheduled heading focus before testing the next keyboard action.
+ await expect(page.getByRole('heading',{name:'Step through WAIT and DOUT'})).toBeFocused()
  const notes=page.locator('.lesson-source-notes')
- await notes.locator('summary').focus();await page.keyboard.press('Enter')
+ const summary=notes.locator('summary')
+ await summary.focus();await expect(summary).toBeFocused()
+ await summary.press('Enter');await expect(notes).toHaveAttribute('open','')
  await expect(notes.getByRole('link',{name:'YRC1000 INFORM language',exact:true})).toHaveAttribute('href','https://knowledge.motoman.com/hc/en-us/articles/4407425435927-YRC1000-INFORM-LANGUAGE')
  await expect(notes.getByText('Section 2.1: DOUT and WAIT; distinguish condition-only WAIT from optional time limit.',{exact:false})).toBeVisible()
  const a=await audit(page,'Contextual reference open');expect(a.violations,JSON.stringify(a,null,2)).toEqual([])
