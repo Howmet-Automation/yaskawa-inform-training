@@ -93,3 +93,36 @@ test('revised worksheet print excludes navigation and preserves lengthy notes',a
  await page.evaluate(()=>window.scrollTo(0,0));await capture(page,info,'worksheet-print')
  await page.pdf({path:info.outputPath('fictional-worksheet-print.pdf'),preferCSSPageSize:true,printBackground:false})
 })
+
+test('revealed lesson answers, tables and recap guides remain accessible on narrow screens',async({page},info)=>{
+ test.setTimeout(180000)
+ await page.setViewportSize({width:390,height:844});await page.goto(route)
+ const results:Awaited<ReturnType<typeof audit>>[]=[]
+ for(let i=0;i<22;i++){
+  const title=await page.locator('.lesson-reading h2').innerText()
+  const answers=page.locator('.revised-body details.revised-disclosure')
+  const count=await answers.count()
+  if(i<21)expect(count,title).toBeGreaterThan(0)
+  for(let j=0;j<count;j++){
+   const disclosure=answers.nth(j)
+   expect(await disclosure.evaluate(el=>(el as HTMLDetailsElement).open),title).toBe(false)
+   await disclosure.locator('summary').click()
+   await expect(disclosure.locator('p')).toBeVisible()
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),title+' revealed mobile').toBe(true)
+  const retrieval=page.locator('.retrieval-panel')
+  if(await retrieval.count()){
+   const recap=retrieval.getByText('Reveal answer guide',{exact:true})
+   await expect(recap).toHaveCount(1)
+   await expect(recap.locator('..').locator('p')).toBeVisible()
+  }
+  results.push(await audit(page,title+' (revealed, mobile)'))
+  await page.setViewportSize({width:1280,height:850})
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),title+' revealed desktop').toBe(true)
+  await page.setViewportSize({width:390,height:844})
+  if(i<21)await page.getByRole('button',{name:'Mark reviewed and continue',exact:true}).click()
+ }
+ await writeFile(info.outputPath('revealed-mobile-axe-report.json'),JSON.stringify(results,null,2))
+ const failures=results.filter(r=>r.violations.length)
+ expect(failures,JSON.stringify(failures,null,2)).toEqual([])
+})
