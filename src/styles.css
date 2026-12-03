@@ -41,3 +41,7 @@
 @media print{@page{size:letter;margin:15mm}html,body,#root,.app-frame{background:#fff!important;color:#000!important}.print-sheet{font-size:11pt;line-height:1.4}.print-sheet h2{font-size:18pt}.print-sheet>div{margin:0 0 10pt}.print-sheet label{margin:6pt 0 4pt;font-weight:600;break-after:avoid}.worksheet-print-value{min-height:42pt;break-inside:auto;border-color:#777}.print-sheet p{margin:8pt 0}.print-sheet .no-print{display:none!important}}
 
 .lesson-source-notes{border:1px solid #46556a;border-radius:6px;padding:10px 14px;font-size:.9rem}.lesson-source-notes summary{font-weight:600}.lesson-source-notes a{text-decoration:underline;text-underline-offset:.16em}.lesson-source-notes li{margin:8px 0}
+
+/* Keep a worksheet prompt and its response together when the response fits on a page.
+   Browser pagination may still split an oversized response to preserve all content. */
+@media print{.print-sheet>div{break-inside:avoid;page-break-inside:avoid}.worksheet-print-value{orphans:2;widows:2}}
