@@ -110,6 +110,7 @@ Evidence: show caller → called wait → normal return → next caller instruct
 References for WP5: CALL, END, NOP and WAIT sections and applicable job-format/return rules.
 
 ## Block C stopping point
-Without looking: identify one header field; explain why a comment is not a check; trace a false WAIT and an already-true WAIT; draw a caller/called-job/return path. Check against C1–C3 keys. If the trace is unclear, repeat the independent example with new fictional numbers. No actual controller work.
+Without looking: identify one header field; explain why a comment is not a check; trace a false WAIT and an already-true WAIT; draw a caller/called-job/return path. Compare your reasoning with the guide after attempting all four prompts.
+Key: (1) //NAME identifies the job name; it is metadata. (2) A comment explains but does not execute a check. (3) A false condition-only WAIT blocks progress; if already true when reached, it can be satisfied without a new transition. (4) Ordinary synchronous CALL enters the named job; the caller resumes at its next instruction after normal return. If unclear, repeat C1–C3 with new fictional numbers. No actual controller work.
 ## Draft gate
 Three IDs retained; original INFORM preview, trace and job-reading content mapped. Adds minimal level-versus-event contrast and explicit caller-return reasoning. O3/O4/O6/O7/O8/O9/O10 supported. Exact syntax and controller behavior remain WP5 technical claims, not verified by this authoring step. No website change or new application tests. Next Block D.
