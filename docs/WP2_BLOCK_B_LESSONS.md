@@ -109,11 +109,11 @@ A trace is a record of the current instruction or stage and relevant values. A s
 
 **Worked reasoning.** N1 cannot issue REQUEST because reported presence is missing. At N3 acceptance is unknown; at N4 completion is unknown. At N5 the defined completion evidence has arrived before deadline. N6 reports the job's normal path; N7–N9 finish the illustrative reset. N9 does not start a new cycle merely because part remains present. N8 summarizes PLC clear events, not atomic signal changes.
 
-**Supported practice.** Hide row N4. Predict the values when ACK first arrives and DONE remains OFF.
+**Supported practice.** In the interactive trace below, stop at N3 and predict N4 before revealing it. If you are using the paper table, cover rows N4–N9. Predict the values when ACK first arrives and DONE remains OFF.
 Answer: same as N3 except ACK=1. REPORT remains OFF.
 
 **Independent practice.** Without looking, draw the sequence from N3 to N9 using only REQUEST, ACK, DONE, REPORT and START. Mark which actor changes each.
-Answer: N3 robot REQUEST ON; N4 PLC ACK ON; N5 PLC DONE ON; N6 robot REPORT ON; N7 robot REQUEST OFF; N8 PLC clears ACK/DONE/START; N9 robot clears REPORT. START remains ON before N8. READY/PART unchanged in this trace.
+Answer: N3 robot REQUEST ON; N4 PLC ACK ON; N5 PLC DONE ON; N6 robot REPORT ON; N7 robot REQUEST OFF; N8 PLC clears ACK/DONE/START; N9 robot clears REPORT. START remains ON before N8. READY/PART_PRESENT unchanged in this trace.
 Common mistake: collapsing ACK and DONE into one event.
 Evidence: distinguish all three reports (acceptance, inspection completion, job completion) and reset.
 
@@ -125,7 +125,7 @@ Do not append a fault to a successful cycle as if both happened in one run. Star
 **Worked cases.**
 | Case | Snapshot | Current stage | What we can establish |
 |---|---|---|---|
-| Missing part | START=1 READY=1 PART=0 ACK=0 DONE=0 REQUEST=0 REPORT=0 | entry | no request in this model; recheck |
+| Missing part | START=1 READY=1 PART_PRESENT=0 ACK=0 DONE=0 REQUEST=0 REPORT=0 | entry | no request in this model; recheck |
 | Missing acceptance | REQUEST=1 ACK=0 DONE=0 REPORT=0 | active wait | acceptance unconfirmed; cause unknown |
 | Missing completion | REQUEST=1 ACK=1 DONE=0 REPORT=0 | active wait | acceptance reported, completion unconfirmed |
 | Stale initial DONE | START=1 REQUEST=0 ACK=0 DONE=1 REPORT=0 | initial check | inconsistent feedback; stop paper attempt |
