@@ -106,3 +106,21 @@ Expected reasoning: (a) caller waits, 111 OFF; (b) called job waits, 111 ON, cal
 
 ### Next-shift variation
 Without notes, have the learner draw the request/acceptance/finished/report relationship from the previous session and explain one abnormal trace. Change the fictional device or which prerequisite is missing; do not display the previous solution. Record first explanation and actual assistance level, then revisit the affected lesson if necessary. This is a delayed recall observation, not automatically a pass.
+
+## First-session handout — instructor-only comparison
+Give the learner [MODULE_01_FIRST_SESSION_HANDOUT.md](MODULE_01_FIRST_SESSION_HANDOUT.md) without this answer guide. Use Part A after A6 and Part B only after B5. Do not demand completion of Block B in the initial hour. Record the first answer and assistance before discussing it. Equivalent reasoning is accepted; this is diagnostic and does not replace the core assessment.
+
+| Prompt | Expected reasoning / evidence |
+|---|---|
+| A1 (O1) | New order; both independent prerequisites; request; defined finished evidence; normal completion report. READY and carton-present checks may swap. No normal report without completion evidence. |
+| A2 (O2) | READY and carton-present PLC to robot (robot inputs); read-request and job-completion robot to PLC (robot outputs). Sender/receiver direction is independent of signal meaning. |
+| A3 (O1/O3) | Missing presence blocks eligibility; no request under the stated prerequisite rule. Do not infer actual device failure. |
+| A4 (O3) | Logical request reported, not acceptance, finished evidence or verified physical completion. Other facts remain unknown. |
+| A5 (O10) | Process report is not sufficient evidence of safety-rated permission or ongoing safe conditions; approved safety design and authorization separate. No operational action proposed. |
+| B1 (O2/O3/O5) | With valid entry: robot REQUEST ON, PLC ACK ON, PLC DONE ON, robot REPORT ON, robot REQUEST OFF, PLC clears START/ACK/DONE, robot REPORT OFF; new START needed. N8 is a snapshot after clear events, not atomic timing. |
+| B2 (O4/O5) | Stay in stated entry recheck, no REQUEST/REPORT. No defined entry timeout. |
+| B3 (O3/O8) | Acceptance reported, finish unconfirmed. Work may be unfinished or report path may be missing; authorized device history vs approved mapping/read-only diagnostics. No forced signals or unsupported diagnosis. |
+| B4 (O3/O5) | Old reported level predates request, not fresh completion. Stop paper attempt as inconsistent initial feedback; no normal path or invented recovery. |
+| B5 (O4) | IF chooses a path (false can skip body); simple wait with false condition blocks next instruction under the classroom assumptions. |
+
+After assistance, change one fictional detail and ask the learner to reason again, without the answer. For A5/B3/B4 and any other critical misconception, record specific correction and fresh evidence. If only A completed, defer B prompts and syntax until the relevant lessons. Do not label the learner qualified based on this sheet.
