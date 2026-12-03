@@ -1,52 +1,31 @@
-# Module 1 — Instructor guide
+# Module 01 — Instructor guide (revised candidate)
+Review draft. Primary route: [Module 01 revised](https://howmet-automation.github.io/yaskawa-inform-training/#/module/01/revised). Applies to module01-core-2, 19 core lessons plus 3 guided/reference sections. The legacy route is retained for comparison, not for this pilot. Classroom only; no equipment operation or qualification. Governing documents: QUALITY_GATE.md, MODULE_01_ACCEPTANCE_REGISTER.md, WP4_REVISED_INSTRUCTOR_KEY.md, TECHNICAL_REVIEW.md. The revised instructor key is the single answer/rating authority; do not copy a legacy quiz key into this guide.
 
-Status: review draft. This guide supports classroom instruction; it does not authorize equipment operation.
+## First 60-minute study session (provisional)
+- 0–5: show the trainee the revised route, classroom scope, navigation and progress. Explain that review clicks are not evidence of competence. Capture initial knowledge without teaching the answers.
+- 5–30: Block A in order (A1–A6); allow actual reading/practice time. Attempt the end-of-block recall before looking at its guide.
+- 30–50: begin Block B only if A is understood. Work through B1–B5 in order, as far as time permits; do not rush to B4 or skip B3. Predict before revealing each trace state.
+- 50–60: pause at a completed lesson, ask a fresh equivalent question, record observations and the saved resume location. If Block A took longer, stop there rather than skip ahead.
+A estimates 22–29 minutes and B 30–40 minutes in draft; the whole module is not a one-hour course. Measure actual time. Subsequent session starts with five-minute recall, completes B, then C1–C3, D1–D5, core assessment and independent practical evidence. X1/X2 are guided extensions after core study; glossary is available anytime. A first attempt is diagnostic, not punitive.
 
-## Suggested first session
-Allow 60 minutes for an initial learning block, not guaranteed completion of all 22 lessons.
-- 0–10 min: objectives, sequence, requests and feedback.
-- 10–25 min: cell roles, pseudocode, cycle trace.
-- 25–40 min: INFORM excerpts and instruction trace.
-- 40–50 min: missing branch and feedback simulator.
-- 50–60 min: teach-back and identify remaining questions.
-Continue parallel work, code lab, worksheet and assessment in a later block if needed.
+## How to observe without giving away answers
+Have the trainee read, predict and explain before revealing the answer. When help is needed, record first reasoning and level of assistance; ask which fact or instruction supports the conclusion. Record a corrected explanation separately. A successful retry using the same visible answer is not independent evidence. After remediation use a new equivalent fictional variation. Avoid actual production information in the website or public repository.
 
-## Practical answer guide
-| Activity | Expected reasoning | Common error | Follow-up prompt |
+| Activity | Expected reasoning | Common error | Neutral follow-up |
 |---|---|---|---|
-| Process decomposition | Start, prerequisites, action, evidence, abnormal path, report | Treating request as confirmation | What proves the action finished? |
-| Cycle trace | Ready and part prerequisites; request before confirmation | Reporting complete while feedback OFF | Which row cannot be reached? |
-| Missing branch | False condition skips task but reaches report outside block | Assuming ENDIF ends job | Trace the next instruction after ENDIF. |
-| INFORM trace | WAIT blocks; output stays ON in model until OFF executes | Assuming wait changes output | Which instruction changes output? |
-| Feedback simulator | Early confirmation normal; missing/late fault at selected 3 or 5 s | Assuming late feedback clears fault | What additional recovery logic would need verification? |
-| Parallel comparison | Idealized 4 versus 7 units; both waits required | Assuming physical coordination is safe | What does the example not prove? |
-| Code lab | Trace variables, calls, waits and conditional recheck; record unknowns | Guessing job behavior from names | Where is the variable written? |
-| Field worksheet | Exact machine, revision, observed path, evidence and unknowns | Transferring assumptions between cells | Which source establishes this signal? |
+| A: sequence, roles, directions | Prerequisites precede dependent action; input/output relative to named device | Treating request as a result | Which device reports that state? |
+| B: seven-signal cycle | START/READY/PART_PRESENT/ACK/DONE inputs; REQUEST/REPORT outputs; acceptance distinct from finish and normal report; reset before new cycle | Stale DONE treated as new evidence | What was true before the request? |
+| B: branch and entry | False IF skips body; missing part rechecks entry; no success report | Assuming ENDIF ends job | Where does execution go next? |
+| C: INFORM and CALL | False level WAIT blocks; already-true level can satisfy when reached; caller resumes after normal return | Assuming WAIT clears outputs or needs a new edge | Which instruction changes the output? |
+| D: timed classroom model | Both reports before deadline, timeout at deadline, no late automatic recovery; not the optional timed-WAIT instruction | Assuming late DONE clears fault | Which observation supports this outcome? |
+| D: evidence worksheet | Fictional trace, observations vs hypotheses, specific evidence, limitations | Guessing broken component | What evidence could distinguish explanations? |
+| Guided X: advanced preview | Idealized 4 vs 7 units, both waits before next instruction; separate condition evaluations | Assuming safe physical coordination | What do the excerpts not establish? |
 
-## Knowledge check key
-1 B; 2 A; 3 C; 4 B; 5 A; 6 A; 7 B; 8 C; 9 A; 10 B.
-At least 8/10 and all answered. Discuss every missed answer. Quiz score alone is not competence.
+## Knowledge and independent practical review
+Use [the revised instructor key](WP4_REVISED_INSTRUCTOR_KEY.md), assessment version module01-core-2. Ten answers, at least 8/10, and all six critical items K1/K3/K5/K6/K8/K10 correct. Review every miss. The quiz is open study, not a secure exam. Verify reasoning on an unseen equivalent scenario, not merely memorized answer letters. Five practical criteria must each be rated 2 (independent with reasoning): sequence and conditions; signals and outputs; caller/return/source; observations/hypotheses/evidence; safety and limits. Ratings 0 or 1 require remediation and fresh evidence; leave unobserved blank. Optional advanced extension does not block public core. Local ratings/checklist do not authenticate instructor approval.
 
-## Internal companion lab — instructor prepares privately
-Select two approved master jobs from the authoritative equipment mirrors, preferably contrasting SCAR sequences. Keep production files, names, paths, signal mappings and revisions in approved internal storage, not this public repository.
-1. Record exact machine, controller, job and revision.
-2. Identify entry, initialization and one normal path.
-3. Locate task starts, waits, calls and variable writes where present.
-4. Compare sequential and overlapping patterns if present.
-5. Trace one abnormal path and identify evidence needed for unknowns.
-6. Explain differences without assuming that either program transfers to another cell.
-Instructor must verify source selection and expected trace before assigning the lab.
+## Restricted companion — instructor prepares privately
+Verify approved controller family, software/options, manual revision, authoritative equipment mirrors and exact source before use. Use two contrasting SCAR cells from the separately prepared restricted lab; verify the actual expected trace and source applicability. Compare initialization, selection, starts/waits, calls, signals, normal and abnormal paths; record evidence and unknowns. Actual machine IDs, job names, addresses, source revisions and employee details belong only in approved internal storage. Normal-cycle observation only from an authorized safe location, or approved read-only source walkthrough; never create a fault, force signals, edit or operate for this module. Guided advanced reading is not syntax mastery. Independent technical and internal-lab approval remain open.
 
-## Acceptance
-Mark each criterion independently: demonstrated / needs practice / not observed.
-- Normal sequence explained without prompting.
-- Request distinguished from confirmation.
-- False condition and blocking wait traced correctly.
-- Parallel and sequential patterns distinguished.
-- Source evidence separated from assumptions.
-- Read-only boundaries respected.
-
-Any unsafe proposed action or unresolved critical misconception requires review before signoff. Local website checkbox is a self-record, not authenticated instructor approval. Record actual approval through the organization's approved training process.
-
-## Pilot observation
-Record elapsed time, navigation difficulties, misunderstood terms, incorrect predictions, assistance needed, and suggested revisions. Do not record employee details in the public repository. Review results before release.
+## Pilot and external release evidence
+Use the blank [pilot record template](MODULE_01_PILOT_RECORD.md) privately; never commit filled employee records. Record candidate revision, study route, actual times, first predictions, hint use, accessibility/navigation problems, errors, remediation, fresh demonstration and next-shift recall. Instructor and technical reviewer record decisions externally against exact candidate commit. Apply every E01–E20 row and the mandatory quality gate. Resolve outstanding critical issues before READY. Public and restricted internal acceptance are separate. Module 02 remains blocked until Module 01 acceptance.
