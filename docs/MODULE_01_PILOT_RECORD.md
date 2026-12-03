@@ -72,3 +72,37 @@ Require 8/10 and all six critical items correct; all five practical ratings inde
 - Restricted internal disposition (READY / REVISE / HOLD):
 - Actions and owner before re-review:
 No formal READY decision until the mandatory quality gate and all independent evidence are satisfied.
+
+## Fresh fictional variations for observed reasoning (instructor copy)
+Use only after the corresponding material is studied. Present the prompts without the expected reasoning below. Select or vary the scenario at the session; these public examples are not secure examination material. Keep the actual observation and ratings in approved internal storage. No live equipment actions.
+
+### First-hour follow-up — label printer
+A fictional controller receives a new order, station-ready and carton-present reports. It sends a print request; the other controller sends accepted and finished reports. Accepted and finished are both initially OFF. All prerequisite reports are stable for the example. If carton presence is missing, stay at entry; if finished never arrives after acceptance, the normal report must not be sent. Ask the trainee to:
+1. Arrange the prerequisite checks, request, acceptance, finished evidence and normal report; explain any permissible swap of independent checks.
+2. Draw each signal direction from both controller viewpoints and explain what accepted establishes.
+3. Trace missing carton, accepted without finished, and finished already ON before the request as three separate cases. Say what is unknown rather than inventing recovery.
+Expected reasoning: both prerequisites before request; acceptance distinct from completion; no normal report without required evidence; missing carton rechecks entry; old finished level is not fresh completion. Unexpected prior feedback falls outside a normal clean-start trace. The fictional statements do not establish actual physical safety or device failure. Record whether the learner needed prompting. Do not assess CALL/WAIT syntax before Block C.
+
+### Later core transfer — two-job report trace
+Fictional incomplete excerpt for paper reading only. Assume ordinary synchronous CALL and normal END return, no other writers or timeout, initial output OFF. Input 110 reports prerequisite, output 111 requests work, input 112 reports finished. These addresses are invented.
+
+```text
+DEMO_REQUEST (example label)
+NOP
+WAIT IN#(110)=ON
+DOUT OT#(111) ON
+CALL JOB:DEMO_FEEDBACK
+DOUT OT#(111) OFF
+END
+
+DEMO_FEEDBACK (example label)
+NOP
+WAIT IN#(112)=ON
+END
+```
+
+Ask for separate traces when (a) 110 stays OFF, (b) 110 ON and 112 stays OFF, (c) 112 is already ON at CALL, (d) 112 becomes ON during the called wait. Require active job, current instruction, output level, return path, evidence and unknowns. Then ask for two plausible reasons for missing finished evidence, specific read-only evidence sources and a separate plain-language station model with explicit missing-prerequisite and missing-completion paths. Ask why process-ready does not authorize motion.
+Expected reasoning: (a) caller waits, 111 OFF; (b) called job waits, 111 ON, caller OFF not reached; (c) level check satisfied, normal return and OFF, no fresh event established; (d) called wait satisfied later, normal return and OFF; received report is not independently verified physical completion. No timeout, ACK or recovery shown. Evidence sources distinguish unfinished work and reporting-path problems. Assess against all five published practical criteria; require independent explanation after remediation, not memorized letters.
+
+### Next-shift variation
+Without notes, have the learner draw the request/acceptance/finished/report relationship from the previous session and explain one abnormal trace. Change the fictional device or which prerequisite is missing; do not display the previous solution. Record first explanation and actual assistance level, then revisit the affected lesson if necessary. This is a delayed recall observation, not automatically a pass.
